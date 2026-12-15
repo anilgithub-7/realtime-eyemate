@@ -41,3 +41,25 @@ returning audio over the wire, is the obvious next step.
 1. Commit the real React Native source and a `package.json`.
 2. Replace `ImagePicker` with continuous camera frames for actual live detection.
 3. Return synthesised audio to the client instead of speaking server-side.
+4. Rename `test.py` to `app.py`. Anything named `test_*.py` or `test.py` gets
+   collected by pytest, which tries to import it and starts loading YOLO
+   weights during a test run.
+
+## Licence — AGPL-3.0, and why
+
+This project is licensed under the **GNU Affero General Public License v3.0**.
+See [LICENSE](LICENSE).
+
+That is not a preference; it is a consequence. `test.py` imports
+`ultralytics`, the YOLOv8 package, which is **AGPL-3.0**, and this repository
+bundles `yolov8n.pt`. AGPL is copyleft, and its network clause reaches software
+offered to users over a network — so a service derived from it generally has to
+be offered under the same terms.
+
+An MIT licence was added here at one point and then removed, because MIT over
+an AGPL dependency would have been a false statement about what a user is
+permitted to do. The repository then sat unlicensed, which is its own problem:
+no licence means no permission at all, so nobody could legally use it.
+
+If this ever needs to be permissively licensed, the route is to drop
+`ultralytics` for an Apache- or BSD-licensed detector, not to relabel this one.
